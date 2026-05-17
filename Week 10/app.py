@@ -1,8 +1,16 @@
 import tkinter as tk
-# login reading from file
+from tkinter import messagebox
+file_name="users.txt"
 def read_file():
-    
-    pass
+    users={}
+    try:
+        with open(file_name, "r") as file:
+            for line in file:
+                username, password = line.strip().split(",")
+                users[username] = password
+    except FileNotFoundError:
+        open(file_name, "w").close()
+    return users
 
 def write_file():
     pass
