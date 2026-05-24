@@ -1,7 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
 import csv
-
 car =input("Enter manufacturer name:")
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
@@ -37,12 +36,11 @@ else:
     print("Page not available !")
 
 # function to save data on csv file
-
 def save_to_csv(data, filename):
+
     with open(filename, "w", newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
 
-    
         writer.writerow(["Car Name", "Price"])
 
         writer.writerows(data)
@@ -50,8 +48,10 @@ def save_to_csv(data, filename):
     print(f"\nData saved successfully in {filename}")
 
 
-
 save_to_csv(car_data, "cars.csv")
+
+
+
 
 
 
